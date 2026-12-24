@@ -16,9 +16,10 @@ BASE = Path(__file__).resolve().parent
 
 @st.cache_data
 def load_data():
-    matches = pd.read_csv(BASE + "/bundesliga_cleaned.csv")
-    elo = pd.read_csv(BASE + "/final_elo_ratings.csv")
-    simulations = pd.read_csv(BASE + "/sim_results.csv")
+    matches = pd.read_csv(BASE / "bundesliga_cleaned.csv")
+    elo=pd.read_csv(BASE / "final_elo_ratings.csv")
+    simulations=pd.read_csv(BASE / "sim_results.csv")
+
 
     matches["matchDateTime"] = pd.to_datetime(
         matches["matchDateTime"], errors="coerce"
